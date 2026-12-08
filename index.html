@@ -1,0 +1,659 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>StoryDrop</title>
+<meta name="description" content="StoryDrop: a entrega dos seus trabalhos no padrão que o seu filme merece. Galeria privada para fotos e vídeos, R$ 39,90 por mês.">
+<meta property="og:title" content="StoryDrop · by Tudo Vira Filme">
+<meta property="og:description" content="Você entrega um filme. O cliente merece mais que um link do Drive. Primeiro mês grátis para quem está no TVF Experience.">
+<meta name="theme-color" content="#0e0e0e">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='14' fill='%230e0e0e'/%3E%3Cpath d='M32 10C32 10 17 29 17 39a15 15 0 0 0 30 0C47 29 32 10 32 10Z' fill='none' stroke='%23f7f6f3' stroke-width='2.4'/%3E%3Cpath d='M29 33l9 6-9 6Z' fill='%23f7f6f3'/%3E%3C/svg%3E">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@200;300;400;500&display=swap" rel="stylesheet">
+<style>
+/* VOICE    luxo silencioso: poucas palavras, ar, nenhuma cor além das imagens; fala de storymaker para storymaker
+   IDEA     a página se comporta como uma entrega do StoryDrop: abre numa capa escura, vira galeria branca, termina no painel e no plano
+   PICTURE  a faixa de filmes em preto e branco na capa; o "link do Drive" ao lado da capa da galeria; uma galeria de exemplo que abre de verdade
+   COLOUR   preto #0E0E0E, papel #F7F6F3, branco, pedra #8C877F, linha #E6E3DE; o filme do casal é a única cor
+   TYPE     só Inter, de 200 a 500; caixa alta espaçada para rótulos e logo, como na marca
+   LAYOUT   capa de tela cheia; faixas alternadas papel, branco e preto até 1240px; no celular tudo empilha e a galeria fica em 4 colunas */
+:root{color-scheme:light;--ink:#0e0e0e;--paper:#f7f6f3;--white:#fff;--stone:#8c877f;--mu:#6f6a63;--soft:#45413c;--line:#e6e3de;--dl:rgba(255,255,255,.16);--sans:Inter,system-ui,-apple-system,'Segoe UI',Arial,sans-serif}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+html{scroll-behavior:smooth;scroll-padding-top:72px;background:var(--paper)}
+body{margin:0;background:var(--paper);color:var(--ink);font:300 17px/1.6 var(--sans);overflow-x:clip;-webkit-font-smoothing:antialiased}
+img,video{display:block;max-width:100%}
+p{margin:0}
+a{color:inherit}
+button{font:inherit;color:inherit;background:none;border:0;cursor:pointer;padding:0}
+h1,h2,h3{margin:0;font-weight:200;letter-spacing:-.02em;text-wrap:balance}
+h2{font-size:clamp(32px,4.2vw,52px);line-height:1.08}
+h3{font-size:22px;font-weight:300;line-height:1.25}
+.caps{text-transform:uppercase;letter-spacing:.32em;font-size:11px;font-weight:400}
+.wrap{max-width:1240px;margin:0 auto}
+.band{padding:clamp(72px,9vw,128px) max(5vw,16px)}
+.white{background:var(--white)}
+.dark{background:var(--ink);color:var(--paper)}
+.dark .lede,.dark .soft{color:#c9c5be}
+.lab{color:var(--mu);display:block;margin-bottom:22px}
+.dark .lab{color:#a9a49c}
+.lede{font-size:18px;color:var(--soft);max-width:52ch;margin-top:22px}
+.soft{color:var(--soft)}
+.ic{width:22px;height:22px;fill:none;stroke:currentColor;stroke-width:1.2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.btn{display:inline-flex;align-items:center;justify-content:center;gap:12px;min-height:48px;padding:14px 30px;background:var(--ink);color:var(--white);text-decoration:none;text-transform:uppercase;letter-spacing:.26em;font-size:11px;font-weight:400;border:1px solid var(--ink);transition:background .25s,color .25s}
+.btn:hover{background:transparent;color:var(--ink)}
+.btn.lt{background:var(--paper);color:var(--ink);border-color:var(--paper)}
+.btn.lt:hover{background:transparent;color:var(--paper)}
+.ghost{display:inline-flex;align-items:center;justify-content:center;min-height:48px;padding:14px 40px;border:1px solid rgba(255,255,255,.75);color:#fff;text-decoration:none;text-transform:uppercase;letter-spacing:.32em;font-size:11px;transition:background .25s,color .25s}
+.ghost:hover{background:#fff;color:var(--ink)}
+:focus-visible{outline:1px solid currentColor;outline-offset:4px}
+.lockup{display:inline-flex;flex-direction:column;align-items:flex-start;line-height:1;text-decoration:none}
+.lockup .w{font-weight:300;letter-spacing:.34em;font-size:15px;margin-right:-.34em}
+.lockup .by{font-size:7.5px;letter-spacing:.52em;color:var(--stone);margin-top:6px;font-weight:400}
+/* nav */
+.nav{position:fixed;inset:0 0 auto;z-index:20;display:flex;align-items:center;gap:28px;height:68px;padding:0 max(5vw,16px);color:#fff;transition:background .3s,color .3s,border-color .3s;border-bottom:1px solid transparent}
+.nav.solid{background:rgba(247,246,243,.94);color:var(--ink);border-color:var(--line);backdrop-filter:blur(10px)}
+.nav .links{display:flex;gap:26px;margin-left:auto}
+.nav .links a{text-decoration:none;opacity:.8}
+.nav .links a:hover{opacity:1}
+.nav .cta{min-height:40px;padding:10px 20px;border:1px solid currentColor;text-decoration:none}
+.nav:not(.solid) .lockup .by{color:rgba(255,255,255,.6)}
+/* hero */
+.hero{position:relative;height:min(100svh,940px);min-height:620px;background:var(--ink);color:#fff;overflow:hidden;display:grid;place-items:center;text-align:center}
+.strip{position:absolute;inset:0;display:flex;gap:3px;width:max-content;animation:drift 120s linear infinite}
+.strip img{height:100%;aspect-ratio:9/16;object-fit:cover;filter:grayscale(1) brightness(.5)}
+.hero::after{content:"";position:absolute;inset:0;background:radial-gradient(ellipse 60% 55% at 50% 50%,rgba(14,14,14,.78),rgba(14,14,14,.25) 70%,rgba(14,14,14,.55))}
+@keyframes drift{to{transform:translateX(-50%)}}
+.hin{position:relative;z-index:1;padding:90px 16px 110px;display:flex;flex-direction:column;align-items:center}
+.hin .mark{width:46px;height:46px;margin-bottom:34px}
+.big .w{font-size:clamp(30px,7.6vw,104px);font-weight:200;letter-spacing:.3em;margin-right:-.3em}
+.big{align-items:center}
+.big .by{font-size:clamp(8px,1vw,11px);color:rgba(255,255,255,.62);margin-top:clamp(12px,1.6vw,20px)}
+.hin h1{font-size:clamp(20px,2.3vw,27px);font-weight:300;line-height:1.35;max-width:28ch;margin-top:clamp(34px,5vw,56px);letter-spacing:-.01em}
+.hact{display:flex;flex-wrap:wrap;gap:16px 30px;align-items:center;justify-content:center;margin-top:40px}
+.hact .tl{color:rgba(255,255,255,.82);text-underline-offset:8px}
+.hfoot{position:absolute;z-index:1;inset:auto max(5vw,16px) 26px;display:flex;justify-content:space-between;gap:16px;color:rgba(255,255,255,.66)}
+/* problema */
+.two{display:grid;grid-template-columns:minmax(0,5fr) minmax(0,7fr);gap:clamp(40px,6vw,96px);align-items:center}
+.pair{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:clamp(14px,3vw,40px);align-items:end}
+.pair figure{margin:0}
+.pair figcaption{margin-top:18px;color:var(--mu)}
+.phone{container-type:inline-size;position:relative;aspect-ratio:9/19;border:7px solid var(--ink);border-radius:34px;overflow:hidden;background:#fff}
+.pair figure:last-child .phone{transform:translateY(-28px)}
+.drive{font-family:Roboto,Arial,sans-serif;font-weight:400;color:#3c4043;font-size:4.6cqw;height:100%;display:flex;flex-direction:column;background:#fff}
+.drive .bar{padding:12cqw 6cqw 4cqw;border-bottom:1px solid #e3e3e3;font-size:5.4cqw;color:#202124;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drive .row{display:flex;align-items:center;gap:4cqw;padding:3.6cqw 6cqw;border-bottom:1px solid #f1f1f1}
+.drive .row i{width:8cqw;height:9.5cqw;background:#dadce0;border-radius:1.4cqw;flex:none}
+.drive .row span{flex:1;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.drive .row small{color:#80868b;font-size:3.8cqw}
+.drive .err{margin:5cqw 6cqw;padding:5cqw;background:#3c4043;color:#fff;border-radius:2cqw;font-size:4.2cqw;line-height:1.4}
+.drive .exp{margin-top:auto;padding:5cqw 6cqw 8cqw;color:#80868b;font-size:3.9cqw;border-top:1px solid #e3e3e3}
+.cover{position:relative;height:100%;color:#fff;display:grid;place-items:center;text-align:center;background:var(--ink)}
+.cover img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.55)}
+.cover .ct{position:relative;display:grid;gap:7cqw;justify-items:center}
+.cover .nm{font-size:7cqw;letter-spacing:.3em;margin-right:-.3em;font-weight:300}
+.cover .gb{border:1px solid rgba(255,255,255,.75);padding:3.4cqw 7cqw;font-size:3.6cqw;letter-spacing:.3em;text-transform:uppercase}
+.cover .st{position:absolute;bottom:8cqw;left:0;right:0;font-size:3.4cqw;letter-spacing:.32em;text-transform:uppercase;opacity:.8}
+/* galeria demo */
+.ghd{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:20px 40px;align-items:end;margin-bottom:clamp(40px,5vw,64px)}
+.ghd .lede{margin-top:18px}
+.demo{border-top:1px solid var(--line);padding-top:30px}
+.dtop{display:flex;justify-content:space-between;align-items:flex-end;gap:20px;flex-wrap:wrap}
+.dtop h3{font-size:clamp(26px,3vw,34px);font-weight:200}
+.dtop small{display:block;color:var(--mu);margin-top:8px}
+.dlall{display:inline-flex;align-items:center;gap:10px;min-height:44px;padding:0 4px}
+.folders{display:flex;gap:28px;overflow-x:auto;scrollbar-width:none;margin:26px 0 22px;border-bottom:1px solid var(--line)}
+.folders button{padding:12px 0 14px;color:var(--mu);border-bottom:1px solid transparent;margin-bottom:-1px;white-space:nowrap;min-height:44px}
+.folders button[aria-pressed=true]{color:var(--ink);border-color:var(--ink)}
+.grid{display:grid;grid-template-columns:repeat(8,minmax(0,1fr));gap:3px}
+.it{position:relative;aspect-ratio:9/16;background:var(--line);overflow:hidden}
+.it .open{position:absolute;inset:0;width:100%;height:100%}
+.it img{width:100%;height:100%;object-fit:cover;transition:transform .6s}
+.it:hover img{transform:scale(1.04)}
+.it .pl{position:absolute;top:10px;left:10px;width:18px;height:18px;color:#fff;pointer-events:none;filter:drop-shadow(0 1px 3px rgba(0,0,0,.5))}
+.acts{position:absolute;right:6px;bottom:6px;display:flex;gap:2px;opacity:0;transition:opacity .2s}
+.it:hover .acts,.it:focus-within .acts,.it.fav .acts{opacity:1}
+.acts button{width:38px;height:38px;display:grid;place-items:center;color:#fff;filter:drop-shadow(0 1px 3px rgba(0,0,0,.55))}
+.it.fav .fv svg,.vtop .on svg{fill:currentColor}
+.dfoot{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin-top:22px;color:var(--mu)}
+.dfoot span{display:inline-flex;align-items:center;gap:10px}
+.feats{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:44px 48px;margin-top:clamp(56px,7vw,90px);padding-top:clamp(44px,5vw,64px);border-top:1px solid var(--line)}
+.feats div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px}
+.feats .ic{grid-row:span 2;margin-top:3px}
+.feats b{font-weight:400;font-size:17px}
+.feats p{color:var(--soft);font-size:16px}
+/* viewer */
+.vw{position:fixed;inset:0;z-index:50;background:#0a0a0a;gap:10px;color:#fff;display:grid;grid-template-rows:auto minmax(0,1fr) auto;justify-items:center;padding:14px 16px 20px}
+.vhead{width:min(100%,460px)}
+.bars{display:flex;gap:4px}
+.bars i{flex:1;height:2px;background:rgba(255,255,255,.25);overflow:hidden}
+.bars i b{display:block;height:100%;width:0;background:#fff}
+.bars i.done b{width:100%}
+.vtop{display:flex;justify-content:space-between;align-items:center;margin-top:8px}
+.vtop div{display:flex}
+.vtop button{min-width:44px;height:44px;display:grid;place-items:center}
+.stage{position:relative;height:100%;aspect-ratio:9/16;max-width:100%;overflow:hidden}
+.stage img,.stage video{width:100%;height:100%;object-fit:cover;background:#000}
+.arr{position:fixed;top:50%;transform:translateY(-50%);width:56px;height:88px;font-size:40px;font-weight:200;color:rgba(255,255,255,.8);z-index:2}
+.arr.l{left:max(1vw,4px)}.arr.r{right:max(1vw,4px)}
+.vfoot{display:flex;gap:14px;align-items:center}
+.vfoot .ghost{min-height:44px;padding:10px 30px}
+/* painel */
+.how{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(40px,6vw,90px);align-items:start}
+.steps{display:grid;gap:40px;margin:44px 0 0;padding:0}
+.steps li{list-style:none;border-top:1px solid var(--line);padding-top:22px}
+.steps p{color:var(--soft);margin-top:10px;font-size:16px}
+.steps code{font:inherit;color:var(--ink);overflow-wrap:anywhere}
+.win{background:#fff;border:1px solid var(--line);border-radius:12px;overflow:hidden;display:grid;grid-template-columns:200px minmax(0,1fr);font-size:14px;position:sticky;top:96px}
+.side{border-right:1px solid var(--line);padding:26px 22px;display:flex;flex-direction:column;gap:34px;background:#fbfaf8}
+.side nav{display:grid;gap:16px;color:var(--stone)}
+.side nav .on{color:var(--ink)}
+.store{margin-top:auto;display:grid;gap:10px;color:var(--mu)}
+.store .r{display:flex;justify-content:space-between;gap:8px;font-size:9.5px;letter-spacing:.2em}
+.meter{height:2px;background:var(--line)}
+.meter b{display:block;height:100%;width:14.3%;background:var(--ink)}
+.pm{padding:26px clamp(18px,2.4vw,30px) 30px}
+.mh{display:flex;justify-content:space-between;align-items:flex-start;gap:16px;flex-wrap:wrap}
+.mh h4{margin:0;font-weight:200;font-size:28px;letter-spacing:-.02em}
+.mh p{color:var(--mu);margin-top:8px;font-size:9.5px}
+.mh .btn{min-height:40px;padding:10px 18px;font-size:9.5px}
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border:1px solid var(--line);margin:24px 0 8px}
+.stats div{padding:14px 16px;border-left:1px solid var(--line)}
+.stats div:first-child{border:0}
+.stats span{display:block;color:var(--mu);font-size:9px;letter-spacing:.14em;overflow:hidden;text-overflow:ellipsis}
+.stats b{font-weight:200;font-size:26px;font-variant-numeric:tabular-nums}
+.row{display:grid;grid-template-columns:34px minmax(0,1fr) auto;gap:16px;align-items:center;padding:14px 0;border-bottom:1px solid var(--line)}
+.rs{display:grid;justify-items:end;gap:4px}
+.row img{width:34px;aspect-ratio:9/16;object-fit:cover;filter:grayscale(1)}
+.row b{font-weight:400;display:block}
+.row small{display:block;color:var(--mu);font-size:12.5px}
+.pill{font-size:9px;letter-spacing:.2em;text-transform:uppercase;padding:5px 9px;border:1px solid var(--line);color:var(--mu);white-space:nowrap}
+.pill.ok{border-color:var(--ink);color:var(--ink)}
+.pill.dr{border-style:dashed}
+.ra{display:flex;gap:2px;margin-right:-8px}
+.ra button{font-size:9.5px;letter-spacing:.18em;text-transform:uppercase;padding:10px 8px;color:var(--mu);min-height:40px}
+.ra button:hover{color:var(--ink)}
+.sample{color:var(--mu);font-size:14px;margin-top:14px}
+/* seguranca */
+.sec{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(40px,6vw,90px);align-items:center}
+.card{border:1px solid var(--dl);padding:clamp(24px,3vw,36px)}
+.card .url{font-size:clamp(17px,1.8vw,21px);font-weight:300;overflow-wrap:anywhere;margin:12px 0 26px}
+.card dl{margin:0;display:grid}
+.card dl div{display:flex;justify-content:space-between;gap:16px;padding:14px 0;border-top:1px solid var(--dl)}
+.card dt{color:#a9a49c}
+.card dd{margin:0;font-variant-numeric:tabular-nums;white-space:nowrap}
+.card p{color:#a9a49c;font-size:14px;margin-top:18px}
+.pts{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:40px 48px;margin-top:clamp(56px,7vw,90px);padding-top:clamp(44px,5vw,60px);border-top:1px solid var(--dl)}
+.pts div{display:grid;grid-template-columns:auto minmax(0,1fr);gap:4px 18px}
+.pts .ic{grid-row:span 2;margin-top:3px}
+.pts b{font-weight:400}
+.pts p{color:#c9c5be;font-size:16px}
+/* plano */
+.plan{display:grid;grid-template-columns:minmax(0,6fr) minmax(0,5fr);gap:clamp(40px,6vw,90px);align-items:center}
+.ticket{background:var(--ink);color:var(--paper);padding:clamp(28px,3.4vw,44px)}
+.ticket .tt{display:flex;justify-content:space-between;color:#a9a49c}
+.price{display:flex;align-items:baseline;gap:12px;margin:26px 0 30px;flex-wrap:wrap}
+.price b{font-weight:200;font-size:clamp(52px,6vw,72px);letter-spacing:-.03em;line-height:1;white-space:nowrap}
+.price span{color:#a9a49c}
+.launch{border:1px solid rgba(255,255,255,.4);padding:18px 20px;display:grid;gap:8px}
+.launch p{font-size:19px;font-weight:300;line-height:1.35}
+.inc{list-style:none;padding:0;margin:28px 0 32px;display:grid;gap:12px}
+.inc li{display:flex;gap:14px;align-items:flex-start;font-size:16px;color:#dedad3}
+.inc .ic{width:18px;height:18px;margin-top:3px}
+.ticket .btn{width:100%}
+.fine{color:#a9a49c;font-size:14px;margin-top:18px}
+.why{display:grid;gap:22px;margin-top:40px}
+.why div{border-top:1px solid var(--line);padding-top:18px;display:flex;justify-content:space-between;gap:20px;align-items:baseline}
+.why span{color:var(--soft);font-size:16px}
+.why b{font-weight:300;font-size:16px;text-align:right}
+/* faq */
+.faq{display:grid;grid-template-columns:minmax(0,4fr) minmax(0,8fr);gap:clamp(40px,6vw,90px)}
+details{border-top:1px solid var(--line)}
+details:last-child{border-bottom:1px solid var(--line)}
+summary{list-style:none;cursor:pointer;display:flex;justify-content:space-between;gap:20px;padding:22px 0;font-size:19px;font-weight:300}
+summary::-webkit-details-marker{display:none}
+summary::after{content:"+";font-weight:200;font-size:26px;line-height:1;transition:transform .25s}
+details[open] summary::after{transform:rotate(45deg)}
+details p{color:var(--soft);padding:0 0 24px;max-width:62ch;font-size:16px}
+/* fecho */
+.close{position:relative;overflow:hidden;text-align:center;color:#fff;background:var(--ink);padding:clamp(110px,14vw,190px) max(5vw,16px)}
+.close>img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;filter:grayscale(1) brightness(.38)}
+.close .in{position:relative;display:grid;justify-items:center;gap:30px}
+.close .mark{width:40px;height:40px}
+.close h2{max-width:16ch}
+footer{background:var(--ink);color:#a9a49c;padding:40px max(5vw,16px) 46px;border-top:1px solid var(--dl)}
+footer .wrap{display:flex;justify-content:space-between;align-items:center;gap:24px;flex-wrap:wrap}
+footer .lockup .w{color:var(--paper)}
+footer .lk{display:flex;gap:28px;flex-wrap:wrap}
+.toast{position:fixed;left:50%;bottom:28px;transform:translate(-50%,20px);opacity:0;z-index:60;background:var(--ink);color:#fff;padding:14px 22px;font-size:14px;transition:opacity .25s,transform .25s;pointer-events:none;max-width:calc(100vw - 32px);text-align:center;border:1px solid var(--dl)}
+.toast.on{opacity:1;transform:translate(-50%,0)}
+@media (max-width:1100px){.nav .links{display:none}.nav .cta{margin-left:auto}.grid{grid-template-columns:repeat(6,minmax(0,1fr))}}
+@media (max-width:960px){.two,.how,.sec,.plan,.faq{grid-template-columns:minmax(0,1fr)}.win{position:static}.feats,.pts{grid-template-columns:repeat(2,minmax(0,1fr))}.grid{grid-template-columns:repeat(4,minmax(0,1fr))}.pair{max-width:620px}}
+@media (max-width:700px){.win{grid-template-columns:minmax(0,1fr)}.side{display:none}.stats{grid-template-columns:repeat(2,minmax(0,1fr))}.stats div:nth-child(3){border-left:0}.stats div:nth-child(n+3){border-top:1px solid var(--line)}.row{grid-template-columns:34px minmax(0,1fr);gap:10px 14px;align-items:start}.row img{grid-row:span 2}.rs{justify-items:start}.ra{margin:0 0 0 -8px}}
+@media (max-width:600px){body{font-size:16px}.lede{font-size:17px}.feats,.pts{grid-template-columns:minmax(0,1fr);gap:30px}.hfoot{flex-direction:column;align-items:center;gap:6px;bottom:22px}.acts{display:none}.ghd{grid-template-columns:minmax(0,1fr)}.ra button{padding:10px 8px}.folders{gap:20px}.folders button{letter-spacing:.24em}.arr{display:none}.pair figure:last-child .phone{transform:none}.phone{border-width:5px;border-radius:24px}}
+@media (prefers-reduced-motion:reduce){html{scroll-behavior:auto}.strip{animation:none}.it img{transition:none}}
+</style>
+</head>
+<body>
+<svg width="0" height="0" style="position:absolute" aria-hidden="true">
+  <symbol id="ic" viewBox="0 0 64 64"><path d="M32 6 C32 6 14 28 14 40 a18 18 0 0 0 36 0 C50 28 32 6 32 6Z" fill="none" stroke="currentColor" stroke-width="1.6"/><path d="M28.5 33 L39 40 L28.5 47Z" fill="currentColor"/></symbol>
+  <symbol id="i-dl" viewBox="0 0 24 24"><path d="M12 3v13M7 11l5 5 5-5M4 21h16"/></symbol>
+  <symbol id="i-heart" viewBox="0 0 24 24"><path d="M12 20s-7.5-4.6-7.5-10.2A4.2 4.2 0 0 1 12 7.4a4.2 4.2 0 0 1 7.5 2.4C19.5 15.4 12 20 12 20z"/></symbol>
+  <symbol id="i-play" viewBox="0 0 24 24"><path d="M8 5.5l11 6.5-11 6.5z" fill="currentColor" stroke="none"/></symbol>
+  <symbol id="i-cover" viewBox="0 0 24 24"><rect x="6" y="2.5" width="12" height="19" rx="1.5"/><path d="M9.5 13h5M10.5 16h3"/></symbol>
+  <symbol id="i-folder" viewBox="0 0 24 24"><path d="M3 6.5h6l2 2.2h10V19H3z"/></symbol>
+  <symbol id="i-stories" viewBox="0 0 24 24"><rect x="6" y="5" width="12" height="16.5" rx="1.5"/><path d="M6 2.5h5.5M12.5 2.5H18"/></symbol>
+  <symbol id="i-phone" viewBox="0 0 24 24"><rect x="7" y="2.5" width="10" height="19" rx="2.2"/><path d="M11 18.5h2"/></symbol>
+  <symbol id="i-conv" viewBox="0 0 24 24"><path d="M4 8h13l-3.5-3.5M20 16H7l3.5 3.5"/></symbol>
+  <symbol id="i-lock" viewBox="0 0 24 24"><rect x="5" y="10.5" width="14" height="10" rx="1.5"/><path d="M8.5 10.5V8a3.5 3.5 0 0 1 7 0v2.5"/></symbol>
+  <symbol id="i-link" viewBox="0 0 24 24"><path d="M10 14a4 4 0 0 0 5.7 0l3-3A4 4 0 0 0 13 5.3l-1 1M14 10a4 4 0 0 0-5.7 0l-3 3A4 4 0 0 0 11 18.7l1-1"/></symbol>
+  <symbol id="i-clock" viewBox="0 0 24 24"><circle cx="12" cy="12" r="8.5"/><path d="M12 7.5V12l3 2"/></symbol>
+  <symbol id="i-split" viewBox="0 0 24 24"><rect x="3" y="5" width="7.5" height="14" rx="1"/><rect x="13.5" y="5" width="7.5" height="14" rx="1"/></symbol>
+  <symbol id="i-file" viewBox="0 0 24 24"><path d="M6.5 2.5h8l4 4v15h-12z M14.5 2.5v4h4"/></symbol>
+  <symbol id="i-cloud" viewBox="0 0 24 24"><path d="M7 18.5a4.5 4.5 0 0 1-.6-9 6 6 0 0 1 11.4 1.6A3.8 3.8 0 0 1 17.5 18.5z"/></symbol>
+  <symbol id="i-check" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></symbol>
+</svg>
+
+<header class="nav" id="nav">
+  <a class="lockup" href="#topo" aria-label="StoryDrop, início"><span class="w">STORYDROP</span><span class="by">BY TUDO VIRA FILME</span></a>
+  <nav class="links caps" aria-label="Seções">
+    <a href="#galeria">Galeria</a><a href="#como">Como funciona</a><a href="#seguranca">Segurança</a><a href="#plano">Plano</a><a href="#duvidas">Dúvidas</a>
+  </nav>
+  <a class="cta caps" href="#plano" data-checkout>1º mês grátis</a>
+</header>
+
+<main>
+<section class="hero" id="topo">
+  <div class="strip" id="strip" aria-hidden="true">
+    <img src="filme-1.jpg" alt=""><img src="p-beijo-fonte.jpg" alt=""><img src="filme-10.jpg" alt=""><img src="p-mesa.jpg" alt=""><img src="filme-2.jpg" alt=""><img src="filme-11.jpg" alt=""><img src="p-jardim.jpg" alt=""><img src="filme-4.jpg" alt=""><img src="p-sorriso.jpg" alt=""><img src="filme-3.jpg" alt="">
+  </div>
+  <div class="hin">
+    <svg class="mark" aria-hidden="true"><use href="#ic"/></svg>
+    <div class="lockup big" role="img" aria-label="StoryDrop by Tudo Vira Filme"><span class="w">STORYDROP</span><span class="by caps">BY TUDO VIRA FILME</span></div>
+    <h1>A entrega dos seus trabalhos no padrão que o seu filme merece.</h1>
+    <div class="hact">
+      <a class="ghost" href="#plano" data-checkout>Garantir 1º mês grátis</a>
+      <a class="tl caps" href="#galeria">Ver uma galeria</a>
+    </div>
+  </div>
+  <div class="hfoot caps"><span>Lançamento · TVF Experience 2026</span><span>R$ 39,90 / mês</span></div>
+</section>
+
+<section class="band" id="problema">
+  <div class="wrap two">
+    <div>
+      <span class="lab caps">O problema</span>
+      <h2>Você entrega um filme. O cliente recebe um link do Drive.</h2>
+      <p class="lede">Arquivo que expira, pasta bagunçada, vídeo que não roda no celular. Meses de trabalho chegam ao casal como uma lista de nomes de arquivo.</p>
+      <p class="lede">O StoryDrop troca a pasta por uma galeria: capa em tela cheia, tudo separado por pastas e cada vídeo tocando no celular de quem recebe.</p>
+    </div>
+    <div class="pair">
+      <figure>
+        <div class="phone"><div class="drive" aria-label="Exemplo de pasta compartilhada">
+          <div class="bar">Casamento Ana e Pedro FINAL</div>
+          <div class="row"><i></i><span>IMG_4821.MOV</span><small>2,1 GB</small></div>
+          <div class="row"><i></i><span>IMG_4822.MOV</span><small>1,8 GB</small></div>
+          <div class="err">Não foi possível reproduzir este vídeo.</div>
+          <div class="row"><i></i><span>DSC_0193.JPG</span><small>14 MB</small></div>
+          <div class="row"><i></i><span>DSC_0194 (1).JPG</span><small>14 MB</small></div>
+          <div class="row"><i></i><span>filme_final_v3_OK.mp4</span><small>6,4 GB</small></div>
+          <div class="row"><i></i><span>Nova pasta (2)</span><small>—</small></div>
+          <div class="exp">Este link expira em 7 dias</div>
+        </div></div>
+        <figcaption class="caps">O link de hoje</figcaption>
+      </figure>
+      <figure>
+        <div class="phone"><div class="cover">
+          <img src="p-abraco.jpg" alt="Capa de galeria com o casal abraçado">
+          <div class="ct"><span class="nm">ANA &amp; PEDRO</span><span class="gb">Ver galeria</span></div>
+          <span class="st">Gabi Oliveira</span>
+        </div></div>
+        <figcaption class="caps">A entrega no StoryDrop</figcaption>
+      </figure>
+    </div>
+  </div>
+</section>
+
+<section class="band white" id="galeria">
+  <div class="wrap">
+    <div class="ghd">
+      <div>
+        <span class="lab caps">Para o seu cliente</span>
+        <h2>O casal abre uma galeria, não uma pasta.</h2>
+        <p class="lede">Fotos, vídeos, trends e o mini filme, cada um no seu lugar e no formato vertical em que você filmou. Sem legenda, sem distração: só o trabalho.</p>
+      </div>
+    </div>
+    <div class="demo">
+      <div class="dtop">
+        <div><h3>Ana &amp; Pedro</h3><small class="caps">Gabi Oliveira</small></div>
+        <button class="dlall caps" id="dlAll"><svg class="ic"><use href="#i-dl"/></svg>Baixar tudo</button>
+      </div>
+      <nav class="folders caps" id="folders" aria-label="Pastas da galeria"></nav>
+      <div class="grid" id="grid"></div>
+      <div class="dfoot"><span class="caps">Disponível até 12.06.2027</span><span><svg width="16" height="16" aria-hidden="true"><use href="#ic"/></svg><span class="caps" style="font-size:9px">StoryDrop</span></span></div>
+      <p class="sample">Galeria de exemplo com imagens da Tudo Vira Filme. Toque em uma foto ou vídeo para abrir.</p>
+    </div>
+    <div class="feats">
+      <div><svg class="ic"><use href="#i-cover"/></svg><b>Capa em tela cheia</b><p>O nome do casal sobre a foto que você escolher, como a abertura do filme.</p></div>
+      <div><svg class="ic"><use href="#i-folder"/></svg><b>Pastas organizadas</b><p>Tudo, Fotos, Vídeos, Trends e Mini filme. Ninguém procura nada.</p></div>
+      <div><svg class="ic"><use href="#i-stories"/></svg><b>Visualizador estilo stories</b><p>Tela cheia, vídeo com som, deslizar para o lado e favoritar.</p></div>
+      <div><svg class="ic"><use href="#i-dl"/></svg><b>Baixar tudo</b><p>Cada arquivo no original, ou a pasta inteira em .zip, avisado na tela e por e-mail.</p></div>
+      <div><svg class="ic"><use href="#i-conv"/></svg><b>Vídeo que toca em qualquer celular</b><p>Cada vídeo ganha uma cópia para assistir no Android e no Chrome, até os do iPhone.</p></div>
+      <div><svg class="ic"><use href="#i-phone"/></svg><b>Sem aplicativo e sem conta</b><p>O cliente abre pelo link e pode salvar a galeria na tela inicial do celular.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="como">
+  <div class="wrap how">
+    <div>
+      <span class="lab caps">Para você</span>
+      <h2>Três passos entre o fim da edição e o casal.</h2>
+      <ol class="steps">
+        <li><h3>Crie a entrega</h3><p>Nome do casal, data do evento, senha se quiser e por quanto tempo a galeria fica no ar.</p></li>
+        <li><h3>Envie por pasta</h3><p>Arraste fotos, vídeos, trends e o mini filme. Se a internet cair, o envio continua de onde parou.</p></li>
+        <li><h3>Mande o link</h3><p>Copie <code>storydrop.com.br/seu-nome/ana-e-pedro</code> ou envie pelo WhatsApp, e acompanhe visualizações e downloads.</p></li>
+      </ol>
+    </div>
+    <div>
+      <div class="win" aria-label="Exemplo do painel do StoryDrop">
+        <aside class="side">
+          <div class="lockup"><span class="w" style="font-size:12px">STORYDROP</span><span class="by">BY TUDO VIRA FILME</span></div>
+          <nav class="caps" aria-label="Menu do painel"><span class="on">Entregas</span><span>Clientes</span><span>Minha marca</span><span>Plano</span></nav>
+          <div class="store caps"><div class="r"><span>Espaço</span><span>14,3 / 100 GB</span></div><div class="meter"><b></b></div><div class="r"><span>Essencial</span><span>R$ 39,90</span></div></div>
+        </aside>
+        <div class="pm">
+          <div class="mh"><div><h4>Entregas</h4><p class="caps">storydrop.com.br/gabioliveira</p></div><button class="btn" id="newBtn">Nova entrega</button></div>
+          <div class="stats caps"><div><span>Entregas</span><b>4</b></div><div><span>Visualizações</span><b>1.204</b></div><div><span>Downloads</span><b>133</b></div><div><span>Expirando</span><b>1</b></div></div>
+          <div id="rows"></div>
+        </div>
+      </div>
+      <p class="sample">Exemplo do painel, com entregas fictícias.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band dark" id="seguranca">
+  <div class="wrap">
+    <div class="sec">
+      <div>
+        <span class="lab caps">Segurança</span>
+        <h2>Os arquivos do seu cliente nunca ficam públicos.</h2>
+        <p class="lede">Tudo fica num armazenamento privado e criptografado. Quem recebeu o link vê a galeria; quem não recebeu, não encontra nada.</p>
+      </div>
+      <div class="card">
+        <span class="caps" style="color:#a9a49c">Link da galeria</span>
+        <p class="url">storydrop.com.br/gabioliveira/ana-e-pedro</p>
+        <dl>
+          <div><dt>Senha</dt><dd>Ativa</dd></div>
+          <div><dt>Disponível até</dt><dd>12.06.2027</dd></div>
+          <div><dt>Link de cada vídeo expira em</dt><dd id="cd">15:00</dd></div>
+        </dl>
+        <p>Se alguém copiar o endereço de um vídeo e repassar, em poucos minutos ele para de funcionar.</p>
+      </div>
+    </div>
+    <div class="pts">
+      <div><svg class="ic"><use href="#i-cloud"/></svg><b>Armazenamento privado</b><p>Criptografado no envio e guardado com nomes internos, nunca o nome do casal.</p></div>
+      <div><svg class="ic"><use href="#i-link"/></svg><b>Links que expiram</b><p>Cada foto e vídeo abre com um link temporário, gerado na hora.</p></div>
+      <div><svg class="ic"><use href="#i-lock"/></svg><b>Senha por galeria</b><p>Opcional. Cinco tentativas erradas bloqueiam novas tentativas por 15 minutos.</p></div>
+      <div><svg class="ic"><use href="#i-clock"/></svg><b>Validade que você controla</b><p>90 dias no ar no plano Essencial, com prorrogação pelo painel.</p></div>
+      <div><svg class="ic"><use href="#i-split"/></svg><b>Cada conta isolada</b><p>Um storymaker nunca vê as entregas de outro, nem por erro de tela.</p></div>
+      <div><svg class="ic"><use href="#i-file"/></svg><b>Original sempre guardado</b><p>A cópia de visualização é para assistir. O arquivo original fica disponível para baixar.</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="plano">
+  <div class="wrap plan">
+    <div>
+      <span class="lab caps">Plano</span>
+      <h2>Um plano. Tudo o que a entrega precisa.</h2>
+      <p class="lede">Galerias ilimitadas pelo mesmo valor, sem taxa por entrega e sem fidelidade. Feito dentro da Tudo Vira Filme, para quem vive de contar histórias.</p>
+      <div class="why">
+        <div><span>Entregas por mês</span><b>Ilimitadas</b></div>
+        <div><span>Espaço</span><b>100 GB</b></div>
+        <div><span>Arquivos aceitos</span><b>JPG, PNG, HEIC, MP4, MOV</b></div>
+        <div><span>Tamanho por arquivo</span><b>Foto até 50 MB · vídeo até 10 GB</b></div>
+      </div>
+    </div>
+    <div class="ticket">
+      <div class="tt caps"><span>Essencial</span><span>100 GB</span></div>
+      <div class="price"><b>R$ 39,90</b><span class="caps">/ mês</span></div>
+      <div class="launch"><span class="caps" style="color:#a9a49c">Condição de lançamento</span><p>Primeiro mês grátis para quem está no TVF Experience.</p></div>
+      <ul class="inc">
+        <li><svg class="ic"><use href="#i-check"/></svg>Galerias ilimitadas com capa e pastas</li>
+        <li><svg class="ic"><use href="#i-check"/></svg>Visualizador estilo stories com favoritos</li>
+        <li><svg class="ic"><use href="#i-check"/></svg>Download de cada arquivo e da pasta em .zip</li>
+        <li><svg class="ic"><use href="#i-check"/></svg>Senha opcional e validade de 90 dias, prorrogável</li>
+        <li><svg class="ic"><use href="#i-check"/></svg>Vídeos que tocam em qualquer celular</li>
+        <li><svg class="ic"><use href="#i-check"/></svg>Visualizações e downloads de cada entrega</li>
+      </ul>
+      <a class="btn lt" id="buy" href="#plano" data-checkout>Garantir meu mês grátis</a>
+      <p class="fine">Pagamento pela Kiwify. Você recebe o acesso por e-mail assim que a plataforma abrir. Cancele pelo painel quando quiser.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band white" id="duvidas">
+  <div class="wrap faq">
+    <div><span class="lab caps">Dúvidas</span><h2>Antes de assinar.</h2></div>
+    <div>
+      <details open><summary>Quando eu começo a usar?</summary><p>A plataforma abre primeiro para quem garantir a condição de lançamento. O acesso chega por e-mail na abertura, com o passo a passo para criar a primeira entrega.</p></details>
+      <details><summary>Meu cliente precisa baixar aplicativo ou criar conta?</summary><p>Não. Ele abre a galeria pelo link, no celular ou no computador, e pode salvar na tela inicial para voltar quando quiser.</p></details>
+      <details><summary>Os vídeos do iPhone tocam em Android?</summary><p>Tocam. Cada vídeo ganha uma cópia de visualização que roda no Chrome e no Android, sem cortar o formato vertical. O original continua disponível para download.</p></details>
+      <details><summary>Quanto tempo a galeria fica no ar?</summary><p>90 dias no plano Essencial. Você prorroga pelo painel quando o casal precisar de mais tempo.</p></details>
+      <details><summary>E se o meu espaço acabar?</summary><p>Você recebe um aviso quando chegar a 80% e a 100% dos 100 GB. Com o espaço cheio, novos envios param, mas as galerias que já estão no ar continuam funcionando.</p></details>
+      <details><summary>E se a internet cair no meio do envio?</summary><p>O envio continua de onde parou. Os arquivos vão em partes direto para o armazenamento, então dá para fechar a aba e voltar depois.</p></details>
+      <details><summary>Posso cancelar?</summary><p>Pode, pelo painel, quando quiser. Você continua usando até o fim do período pago e tem mais 30 dias para exportar tudo.</p></details>
+      <details><summary>Quem guarda o arquivo original?</summary><p>O StoryDrop guarda o original para o cliente baixar enquanto a galeria estiver no ar. Mantenha também o seu backup no HD, como você já faz hoje.</p></details>
+    </div>
+  </div>
+</section>
+
+<section class="close">
+  <img src="filme-7.jpg" alt="">
+  <div class="in">
+    <svg class="mark" aria-hidden="true"><use href="#ic"/></svg>
+    <h2>Seu filme merece chegar inteiro.</h2>
+    <a class="ghost" href="#plano" data-checkout>Garantir 1º mês grátis</a>
+  </div>
+</section>
+</main>
+
+<footer>
+  <div class="wrap">
+    <div class="lockup"><span class="w">STORYDROP</span><span class="by">BY TUDO VIRA FILME</span></div>
+    <div class="lk caps"><span>storydrop.com.br</span><span>Um produto Tudo Vira Filme</span><span>© 2026</span></div>
+  </div>
+</footer>
+
+<div class="vw" id="vw" hidden role="dialog" aria-modal="true" aria-label="Visualizador da galeria">
+  <div class="vhead"><div class="bars" id="bars"></div>
+    <div class="vtop"><span class="caps" id="vCount"></span><div>
+      <button id="vSnd" class="caps" aria-label="Ligar ou desligar o som">Som</button>
+      <button id="vFav" aria-label="Favoritar"><svg class="ic"><use href="#i-heart"/></svg></button>
+      <button id="vX" aria-label="Fechar">✕</button></div></div></div>
+  <div class="stage" id="stage"></div>
+  <div class="vfoot"><button class="ghost" id="vGet">Baixar</button></div>
+  <button class="arr l" id="vL" aria-label="Anterior">‹</button><button class="arr r" id="vR" aria-label="Próximo">›</button>
+</div>
+<div class="toast" id="toast" role="status" aria-live="polite"></div>
+
+<script>
+{
+/* Link do checkout da Kiwify: cole aqui e todos os botões de compra passam a apontar para ele */
+const CHECKOUT = '';
+
+const $ = s => document.querySelector(s);
+const toastEl = $('#toast');
+let tt;
+const toast = m => { toastEl.textContent = m; toastEl.classList.add('on'); clearTimeout(tt); tt = setTimeout(() => toastEl.classList.remove('on'), 2600); };
+
+if (CHECKOUT) document.querySelectorAll('[data-checkout]').forEach(a => { a.href = CHECKOUT; a.rel = 'noopener'; });
+
+/* nav clara depois da capa */
+const nav = $('#nav');
+const navObs = new IntersectionObserver(([e]) => nav.classList.toggle('solid', !e.isIntersecting), { rootMargin: '-68px 0px 0px 0px' });
+navObs.observe($('#topo'));
+
+/* faixa da capa em loop */
+const strip = $('#strip');
+strip.innerHTML += strip.innerHTML;
+
+/* galeria de exemplo */
+const F = [['tudo', 'Tudo'], ['foto', 'Fotos'], ['video', 'Vídeos'], ['trend', 'Trends'], ['filme', 'Mini filme']];
+const G = [
+  { t: 'filme', s: 'minifilme.mp4', p: 'filme-9.jpg' },
+  { t: 'foto', s: 'p-abraco.jpg' },
+  { t: 'video', s: 'noivos-2.mp4', p: 'noivos-2.jpg' },
+  { t: 'foto', s: 'p-sorriso.jpg' },
+  { t: 'trend', s: 'noivos-9.mp4', p: 'noivos-9.jpg' },
+  { t: 'video', s: 'noivos-1.mp4', p: 'noivos-1.jpg' },
+  { t: 'foto', s: 'p-beijo-fonte.jpg' },
+  { t: 'video', s: 'making-12.mp4', p: 'making-12.jpg' },
+  { t: 'foto', s: 'p-robe.jpg' },
+  { t: 'video', s: 'noivos-3.mp4', p: 'noivos-3.jpg' },
+  { t: 'trend', s: 'making-10.mp4', p: 'making-10.jpg' },
+  { t: 'foto', s: 'p-maos.jpg' },
+  { t: 'video', s: 'making-11.mp4', p: 'making-11.jpg' },
+  { t: 'trend', s: 'noivos-11.mp4', p: 'noivos-11.jpg' },
+  { t: 'foto', s: 'p-sapatos.jpg' },
+  { t: 'video', s: 'noivos-7.mp4', p: 'noivos-7.jpg' }
+];
+const nameOf = { foto: 'Foto', video: 'Vídeo', trend: 'Trend', filme: 'Mini filme' };
+let favs = new Set();
+try { favs = new Set(JSON.parse(localStorage.getItem('sd-favs') || '[]')); } catch (e) {}
+const saveFavs = () => { try { localStorage.setItem('sd-favs', JSON.stringify([...favs])); } catch (e) {} };
+let folder = 'tudo', list = [];
+const folders = $('#folders'), grid = $('#grid');
+
+const renderFolders = () => {
+  folders.innerHTML = F.map(([k, n]) => `<button class="caps" data-f="${k}" aria-pressed="${k === folder}">${n}</button>`).join('');
+};
+const renderGrid = () => {
+  list = G.map((g, i) => ({ ...g, i })).filter(g => folder === 'tudo' || g.t === folder);
+  grid.innerHTML = list.map((g, n) => `<div class="it${favs.has(g.i) ? ' fav' : ''}" data-n="${n}">
+    <button class="open" aria-label="Abrir ${nameOf[g.t]} ${n + 1}"><img src="${g.p || g.s}" alt="" loading="lazy"></button>
+    ${g.t !== 'foto' ? '<svg class="pl" aria-hidden="true"><use href="#i-play"/></svg>' : ''}
+    <div class="acts"><button class="fv" aria-label="Favoritar"><svg class="ic"><use href="#i-heart"/></svg></button><button class="gt" aria-label="Baixar"><svg class="ic"><use href="#i-dl"/></svg></button></div>
+  </div>`).join('');
+};
+folders.addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  folder = b.dataset.f; renderFolders(); renderGrid();
+});
+const toggleFav = i => { favs.has(i) ? favs.delete(i) : favs.add(i); saveFavs(); };
+grid.addEventListener('click', e => {
+  const it = e.target.closest('.it'); if (!it) return;
+  const n = +it.dataset.n, g = list[n];
+  if (e.target.closest('.fv')) { toggleFav(g.i); it.classList.toggle('fav', favs.has(g.i)); return; }
+  if (e.target.closest('.gt')) { toast('Na plataforma, o download do original começa aqui.'); return; }
+  openViewer(n);
+});
+$('#dlAll').addEventListener('click', () => toast('Na plataforma, a pasta vira um .zip e o link chega na tela e por e-mail.'));
+renderFolders(); renderGrid();
+
+/* visualizador estilo stories */
+const vw = $('#vw'), stage = $('#stage'), bars = $('#bars');
+let cur = 0, t0 = 0, raf = 0, muted = false, media = null, lastFocus = null;
+const PHOTO_MS = 5000;
+const show = n => {
+  cur = (n + list.length) % list.length;
+  const g = list[cur];
+  bars.innerHTML = list.map((_, k) => `<i class="${k < cur ? 'done' : ''}"><b></b></i>`).join('');
+  $('#vCount').textContent = `${cur + 1} / ${list.length}`;
+  $('#vFav').classList.toggle('on', favs.has(g.i));
+  $('#vSnd').hidden = g.t === 'foto';
+  stage.innerHTML = '';
+  if (g.t === 'foto') {
+    media = null;
+    const im = new Image(); im.src = g.s; im.alt = ''; stage.append(im);
+  } else {
+    const v = document.createElement('video');
+    v.src = g.s; v.poster = g.p; v.playsInline = true; v.muted = muted;
+    v.addEventListener('ended', () => next());
+    stage.append(v); media = v;
+    v.play().catch(() => { v.muted = muted = true; $('#vSnd').textContent = 'Sem som'; v.play().catch(() => {}); });
+  }
+  $('#vSnd').textContent = muted ? 'Sem som' : 'Som';
+  t0 = performance.now();
+};
+const tick = now => {
+  const fill = bars.children[cur]?.firstChild;
+  if (fill) {
+    let p = media ? (media.duration ? media.currentTime / media.duration : 0) : (now - t0) / PHOTO_MS;
+    fill.style.width = Math.min(1, p) * 100 + '%';
+    if (!media && p >= 1) next();
+  }
+  raf = requestAnimationFrame(tick);
+};
+const next = () => { if (cur === list.length - 1) closeViewer(); else show(cur + 1); };
+const openViewer = n => {
+  lastFocus = document.activeElement;
+  vw.hidden = false; document.body.style.overflow = 'hidden';
+  show(n); cancelAnimationFrame(raf); raf = requestAnimationFrame(tick);
+  $('#vX').focus();
+};
+const closeViewer = () => {
+  vw.hidden = true; document.body.style.overflow = ''; cancelAnimationFrame(raf);
+  stage.innerHTML = ''; media = null; renderGrid();
+  lastFocus?.focus?.();
+};
+$('#vX').addEventListener('click', closeViewer);
+$('#vL').addEventListener('click', () => show(cur - 1));
+$('#vR').addEventListener('click', () => next());
+$('#vGet').addEventListener('click', () => toast('Na plataforma, o download do original começa aqui.'));
+$('#vFav').addEventListener('click', () => { const g = list[cur]; toggleFav(g.i); $('#vFav').classList.toggle('on', favs.has(g.i)); });
+$('#vSnd').addEventListener('click', () => { muted = !muted; if (media) media.muted = muted; $('#vSnd').textContent = muted ? 'Sem som' : 'Som'; });
+document.addEventListener('keydown', e => {
+  if (vw.hidden) return;
+  if (e.key === 'Escape') closeViewer();
+  else if (e.key === 'ArrowRight') next();
+  else if (e.key === 'ArrowLeft') show(cur - 1);
+});
+let sx = null;
+stage.addEventListener('pointerdown', e => { sx = e.clientX; });
+stage.addEventListener('pointerup', e => {
+  if (sx === null) return;
+  const dx = e.clientX - sx; sx = null;
+  if (Math.abs(dx) > 40) dx < 0 ? next() : show(cur - 1);
+  else { const r = stage.getBoundingClientRect(); e.clientX - r.left < r.width / 3 ? show(cur - 1) : next(); }
+});
+vw.addEventListener('click', e => { if (e.target === vw) closeViewer(); });
+
+/* painel de exemplo */
+const R = [
+  { n: 'Ana & Pedro', slug: 'ana-e-pedro', d: '12 mar', f: 22, gb: '4,8 GB', st: 'Entregue', c: 'ok', v: 214, dl: 31, im: 'p-abraco.jpg' },
+  { n: 'Bianca & Júnior', slug: 'bianca-e-junior', d: '27 fev', f: 17, gb: '3,9 GB', st: 'Entregue', c: 'ok', v: 388, dl: 44, im: 'filme-10.jpg' },
+  { n: 'Amanda & Victor', slug: 'amanda-e-victor', d: '19 dez', f: 32, gb: '5,6 GB', st: 'Expira em 7 dias', c: '', v: 602, dl: 58, im: 'filme-2.jpg' },
+  { n: 'Carol & Thiago', slug: 'carol-e-thiago', d: '03 abr', f: 0, gb: '', st: 'Rascunho', c: 'dr', v: 0, dl: 0, im: 'filme-3.jpg' }
+];
+$('#rows').innerHTML = R.map((r, k) => `<div class="row">
+  <img src="${r.im}" alt="">
+  <div><b>${r.n}</b><small>${r.d}${r.f ? ` · ${r.f} arquivos · ${r.gb}` : ' · enviando arquivos'}</small>${r.f ? `<small>${r.v} visualizações · ${r.dl} downloads</small>` : ''}</div>
+  <div class="rs"><span class="pill ${r.c}">${r.st}</span>
+  <div class="ra">${r.f ? `<button data-a="ver">Ver</button><button data-a="link" data-k="${k}">Link</button><button data-a="wpp">WhatsApp</button>` : '<button data-a="pub">Publicar</button>'}</div></div>
+</div>`).join('');
+$('#rows').addEventListener('click', e => {
+  const b = e.target.closest('button'); if (!b) return;
+  const a = b.dataset.a;
+  if (a === 'ver') $('#galeria').scrollIntoView();
+  else if (a === 'link') {
+    const url = 'storydrop.com.br/gabioliveira/' + R[+b.dataset.k].slug;
+    try { navigator.clipboard.writeText('https://' + url).then(() => toast('Link copiado: ' + url), () => toast(url)); } catch (err) { toast(url); }
+  }
+  else if (a === 'wpp') toast('Na plataforma, abre o WhatsApp com o link pronto para enviar.');
+  else toast('Na plataforma, a entrega só é publicada quando todos os arquivos estão prontos.');
+});
+$('#newBtn').addEventListener('click', () => toast('Na plataforma, aqui você cria a entrega: casal, data, senha e validade.'));
+
+/* contagem do link temporário */
+const cd = $('#cd');
+let left = 900;
+setInterval(() => { left = left > 0 ? left - 1 : 900; cd.textContent = `${String(Math.floor(left / 60)).padStart(2, '0')}:${String(left % 60).padStart(2, '0')}`; }, 1000);
+}
+</script>
+</body>
+</html>
